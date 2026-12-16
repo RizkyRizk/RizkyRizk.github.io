@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Profil azalea — penggemar crypto dan teknologi. Hubungi lewat email, X, atau Discord." />
+    <link rel="icon" href="data:," />
+    <title>azalea — azalea.evv.me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4f8;
+        --surface: #ffffff;
+        --ink: #211627;
+        --muted: #6f6478;
+        --line: #e4dde9;
+        --accent: #b3124f;
+        --accent-soft: #fbe7ef;
+        --accent-ink: #8f0e3f;
+        --mark-bg: #2a1836;
+        --shadow: 0 18px 45px rgba(42, 24, 54, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #130e1a;
+          --surface: #1d1628;
+          --ink: #f4eef8;
+          --muted: #b3a6c2;
+          --line: #332842;
+          --accent: #ff7aa8;
+          --accent-soft: #37202f;
+          --accent-ink: #ffb3cc;
+          --mark-bg: #fbe7ef;
+          --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+      .page {
+        width: min(1040px, 100%);
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 44px) clamp(18px, 5vw, 56px) 40px;
+      }
+      .domain {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+      .domain .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--accent);
+        flex: none;
+      }
+      .layout {
+        margin-top: clamp(36px, 8vh, 84px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(400px, 0.95fr);
+        gap: clamp(36px, 6vw, 80px);
+        align-items: start;
+      }
+      .mark {
+        width: 92px; height: 92px;
+        border-radius: 28px;
+        background: var(--mark-bg);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+      }
+      .mark svg { width: 58px; height: 58px; display: block; }
+      h1 {
+        margin: 26px 0 0;
+        font-size: clamp(3.4rem, 10vw, 6.2rem);
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+      }
+      h1 .period { color: var(--accent); }
+      .bio {
+        margin: 20px 0 0;
+        max-width: 30ch;
+        font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+        line-height: 1.55;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .bio strong { color: var(--ink); font-weight: 700; }
+      .tags {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .tag {
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .contact {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+      }
+      .contact h2 {
+        margin: 14px 16px 8px;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+      .contact .sub {
+        margin: 0 16px 12px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 72px;
+        padding: 13px 14px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        border-radius: 14px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .row:not(:first-of-type)::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 14px; right: 14px;
+        height: 1px;
+        background: var(--line);
+      }
+      .row:hover, .row:focus-visible { background: var(--accent-soft); outline: none; }
+      .row:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+      .icon {
+        width: 44px; height: 44px;
+        flex: none;
+        border-radius: 13px;
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+      }
+      .icon svg { width: 21px; height: 21px; display: block; }
+      .icon .x-glyph { font-size: 1.05rem; font-weight: 800; line-height: 1; }
+      .row-text { flex: 1; min-width: 0; }
+      .row-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .row-value {
+        display: block;
+        margin-top: 2px;
+        font-size: 1rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .row-action {
+        flex: none;
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--accent-ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .row-action svg { width: 15px; height: 15px; }
+      .status {
+        min-height: 1.4em;
+        margin: 10px 16px 12px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent-ink);
+      }
+      footer {
+        margin-top: clamp(44px, 9vh, 90px);
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        font-size: 0.86rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      @media (max-width: 560px) {
+        .row { gap: 11px; padding: 13px 10px; }
+        .row-value { font-size: 0.94rem; letter-spacing: -0.01em; }
+        .act-text { display: none; }
+        .row-action svg { width: 18px; height: 18px; }
+      }
+      @media (max-width: 860px) {
+        .layout { grid-template-columns: 1fr; margin-top: 40px; }
+        .mark { width: 78px; height: 78px; border-radius: 24px; }
+        .mark svg { width: 50px; height: 50px; }
+        .bio { max-width: 34ch; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .row { transition: background-color 160ms ease; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <p class="domain"><span class="dot" aria-hidden="true"></span>azalea.evv.me</p>
+
+      <main class="layout">
+        <section aria-labelledby="nama">
+          <div class="mark" aria-hidden="true">
+            <!-- Bunga azalea sederhana: lima kelopak -->
+            <svg viewBox="0 0 64 64" fill="none" role="presentation">
+              <g fill="#e7548c">
+                <ellipse cx="32" cy="17" rx="9" ry="14" />
+                <ellipse cx="32" cy="17" rx="9" ry="14" transform="rotate(72 32 32)" />
+                <ellipse cx="32" cy="17" rx="9" ry="14" transform="rotate(144 32 32)" />
+                <ellipse cx="32" cy="17" rx="9" ry="14" transform="rotate(216 32 32)" />
+                <ellipse cx="32" cy="17" rx="9" ry="14" transform="rotate(288 32 32)" />
+              </g>
+              <circle cx="32" cy="32" r="6.5" fill="#ffd9e7" />
+              <circle cx="32" cy="32" r="2.6" fill="#b3124f" />
+            </svg>
+          </div>
+          <h1 id="nama">azalea<span class="period">.</span></h1>
+          <p class="bio">Halo, saya <strong>azalea</strong> — penggemar <strong>crypto</strong> dan <strong>teknologi</strong>. Senang ngobrol soal hal-hal baru di dua dunia itu.</p>
+          <div class="tags" aria-label="Minat">
+            <span class="tag">Crypto</span>
+            <span class="tag">Teknologi</span>
+          </div>
+        </section>
+
+        <section class="contact" aria-labelledby="kontak">
+          <h2 id="kontak">Hubungi saya</h2>
+          <p class="sub">Pilih cara yang paling nyaman — email, X, atau Discord.</p>
+
+          <a class="row" href="mailto:robyhardeka@gmail.com">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <span class="row-text">
+              <span class="row-label">Email</span>
+              <span class="row-value">robyhardeka@gmail.com</span>
+            </span>
+            <span class="row-action"><span class="act-text">Kirim</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="row" href="https://x.com/Alifah17983319" target="_blank" rel="noopener noreferrer">
+            <span class="icon" aria-hidden="true"><span class="x-glyph">𝕏</span></span>
+            <span class="row-text">
+              <span class="row-label">X</span>
+              <span class="row-value">@Alifah17983319</span>
+            </span>
+            <span class="row-action"><span class="act-text">Buka</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+
+          <button class="row" type="button" id="salin-discord" aria-describedby="status-salin">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><circle cx="8.5" cy="12" r="0.6" fill="currentColor"/><circle cx="12.5" cy="12" r="0.6" fill="currentColor"/><circle cx="16.5" cy="12" r="0.6" fill="currentColor"/></svg>
+            </span>
+            <span class="row-text">
+              <span class="row-label">Discord</span>
+              <span class="row-value">roby8899</span>
+            </span>
+            <span class="row-action" id="label-salin"><span class="act-text">Salin</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
+          </button>
+
+          <p class="status" id="status-salin" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+
+      <footer>
+        <span>azalea</span>
+        <span>azalea.evv.me</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tombol = document.getElementById("salin-discord");
+        var status = document.getElementById("status-salin");
+        var label = document.getElementById("label-salin");
+        var username = "roby8899";
+        var timer = null;
+
+        function berhasil() {
+          status.textContent = "Username Discord tersalin: " + username;
+          label.firstChild.textContent = "Tersalin ";
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            status.textContent = "";
+            label.firstChild.textContent = "Salin ";
+          }, 3000);
+        }
+        function gagal() {
+          status.textContent = "Gagal menyalin otomatis — username-nya: " + username;
+        }
+        function salinManual() {
+          var ta = document.createElement("textarea");
+          ta.value = username;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          if (ok) { berhasil(); } else { gagal(); }
+        }
+
+        tombol.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(username).then(berhasil, salinManual);
+          } else {
+            salinManual();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
